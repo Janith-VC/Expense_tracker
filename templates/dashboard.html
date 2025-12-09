@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+ {% extends "base.html" %}
+{% block title %}Dashboard - Expense Tracker{% endblock %}
+{% block content %}
+<h2 class="mb-3">Dashboard</h2>
+<p class="mb-4">Welcome, <strong>{{ user.username }}</strong>.</p>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <a href="{{ url_for('add_expense') }}" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Add Expense</h5>
+          <p class="card-text text-muted">Record new income or expense.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('list_expenses') }}" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">View Expenses</h5>
+          <p class="card-text text-muted">See all your transactions.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('reports') }}" class="text-decoration-none">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Reports</h5>
+          <p class="card-text text-muted">Daily, weekly, monthly summaries.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('budgets') }}" class="text-decoration-none">
+      <div class="card shadow-sm h-100 mt-3">
+        <div class="card-body text-center">
+          <h5 class="card-title">Budgets</h5>
+          <p class="card-text text-muted">Set limits and monitor overspending.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+</body>
+</html>

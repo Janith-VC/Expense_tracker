@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+</head>
+<body>
+   {% extends "base.html" %}
+{% block title %}Home - Expense Tracker{% endblock %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">Online Expense Tracker By Batman [ Janith ]</h1>
+  <p class="lead mb-4">Track your income, expenses, budgets, and reports in one place.</p>
+
+  {% if user.is_authenticated %}
+    <p class="mb-4">Logged in as <strong>{{ user.username }}</strong></p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+  {% else %}
+    <a class="btn btn-primary btn-lg me-2" href="{{ url_for('login') }}">Login</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('register') }}">Register</a>
+  {% endif %}
+</div>
+{% endblock %}
+
+</body>
+</html>
